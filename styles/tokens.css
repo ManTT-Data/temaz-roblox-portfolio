@@ -1,0 +1,53 @@
+:root {
+  /* Roblox Studio Obsidian Baseplate Palette */
+  --bg-canvas: #0f1117;
+  --bg-baseplate: #141720;
+  --bg-surface: #1b1f2b;
+  --bg-surface-hover: #222736;
+  --bg-elevated: #262c3d;
+  --bg-glass: rgba(15, 17, 23, 0.84);
+
+  /* Crisp Borders & Tactile Brick Depth */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-blue: rgba(0, 162, 255, 0.45);
+  --border-emerald: rgba(0, 176, 111, 0.5);
+
+  /* High-Contrast Accessible Typography Colors (>= 4.5:1) */
+  --text-primary: #f4f6fb;
+  --text-secondary: #b4bdd0;
+  --text-muted: #828ca3;
+
+  /* Authentic Roblox Accent Colors */
+  --roblox-green: #00b06f;
+  --roblox-green-hover: #00c97f;
+  --roblox-green-shadow: #00784b;
+  --roblox-blue: #00a2ff;
+  --roblox-blue-hover: #29b4ff;
+  --roblox-blue-shadow: #006fb0;
+  --roblox-gold: #ffb800;
+  --roblox-gold-soft: rgba(255, 184, 0, 0.15);
+  --roblox-crimson: #ff3b5c;
+  --roblox-purple: #9b6dff;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Radii (Blocky-modern Roblox UI feel) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height: 72px;
+
+  /* Motion */
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-med: 240ms;
+}
