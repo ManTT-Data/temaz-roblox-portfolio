@@ -3,7 +3,7 @@ export const PROFILE = {
   handle: "@temaz.3d",
   role: "3D Animator & Content Creator",
   tagline: "Roblox-Style Short-Form Animated Stories",
-  email: "mank18fpter@gmail.com",
+  email: "mtra2004dz@gmail.com",
   availability: "Available for Freelance & Studio Projects",
   tools: "Blender + Roblox Studio",
   about: [
