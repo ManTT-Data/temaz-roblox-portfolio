@@ -20,7 +20,7 @@ export const PROFILE = {
     "Emotional Storytelling"
   ],
   stats: [
-    { value: "05", label: "Featured Shorts", sub: "2-min vertical 9:16" },
+    { value: "06", label: "Featured Shorts", sub: "Vertical 9:16 stories" },
     { value: "PRO", label: "Blender & Audio", sub: "3D + Sound Design" },
     { value: "100%", label: "Custom Worlds", sub: "Built per story" },
     { value: "0-3s", label: "Hook-First Craft", sub: "Built for retention" }
@@ -104,7 +104,7 @@ export const VIDEOS = [
     title: "Obey The SIGN",
     subtitle: "Street Sign Chaos",
     genre: "Disaster",
-    accent: "crimson",
+    accent: "orange",
     duration: "02:00",
     resolution: "1080×1920 • 9:16",
     videoSrc: "./videos/obey_the_sign.mp4",
@@ -142,6 +142,29 @@ export const VIDEOS = [
       "Clever Four-Legs Reversal"
     ],
     twistNote: "Sweeping Jax onto hands and knees turns the bully himself into the last legal chair."
+  },
+  {
+    id: "upstairs_knock",
+    sampleTag: "upstairs_knock",
+    index: "06",
+    title: "Don't Answer the Upstairs Knock",
+    subtitle: "$150 for One Night",
+    genre: "Horror",
+    accent: "horror",
+    duration: "01:04",
+    resolution: "1080×1920 • 9:16",
+    videoSrc: "./videos/upstairs_knock.mp4",
+    posterSrc: "./thumbnails/upstairs_knock.jpg",
+    hook: "A $150 house-sitting job came with one kitchen note: never open the upstairs door—just call out 'Mom's busy.' Except the neighbors have no kids.",
+    synopsis:
+      "At 11 PM, three slow heavy knocks boom through the ceiling while the neighbors' black cat stares unblinking up the stairs. When Leo calls out 'Mom's busy,' a small flat voice whispers back: 'That doesn't sound like Mom.'",
+    highlights: [
+      "Whip-Pan Storytime Horror Direction",
+      "Enclosed Suburban House & Stairwell",
+      "Uncanny Stillness & Time-Skip Clocks",
+      "Chilling Morning Window Pullback"
+    ],
+    twistNote: "Three slow knocks tap the upstairs bedroom glass as Leo walks to his car—a pale hand pressed flat behind the curtains."
   }
 ];
 

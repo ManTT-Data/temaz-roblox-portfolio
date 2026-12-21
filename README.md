@@ -4,13 +4,23 @@ A Roblox Studio–inspired portfolio website showcasing **Temaz**, a 3D Animator
 
 ## Featured Video Samples (9:16 Vertical Shorts)
 
-1. **Parents Can't Say NO** (`perfect_parent` / `videos/perfect_parents.mp4`) — Mystery
-2. **Never Turn SEVEN** (`stolen_birthday` / `videos/stolen_birthdays.mp4`) — Mystery
-3. **The Fourth BADGE** (`the_fourth_badge` / `videos/the_fourth_badge.mp4`) — Action
-4. **Obey The SIGN** (`obey_the_sign` / `videos/obey_the_sign.mp4`) — Disaster
-5. **The LAST Chair** (`the_last_chair` / `videos/the_last_chair.mp4`) — Suspense
+1. **Parents Can't Say NO** (`perfect_parent` / `videos/perfect_parents.mp4`) — Mystery (`/#mystery`)
+2. **Never Turn SEVEN** (`stolen_birthday` / `videos/stolen_birthdays.mp4`) — Mystery (`/#mystery`)
+3. **The Fourth BADGE** (`the_fourth_badge` / `videos/the_fourth_badge.mp4`) — Action (`/#action`)
+4. **Obey The SIGN** (`obey_the_sign` / `videos/obey_the_sign.mp4`) — Disaster (`/#disaster`)
+5. **The LAST Chair** (`the_last_chair` / `videos/the_last_chair.mp4`) — Suspense (`/#suspense`)
+6. **Don't Answer the Upstairs Knock** (`upstairs_knock` / `videos/upstairs_knock.mp4`) — Horror (`/#horror`)
 
-All 5 videos are encoded as web-optimized 720×1280 H.264 MP4s with `+faststart` for instant streaming and stay well under GitHub's 100 MB per-file limit (~15–22 MB each).
+All 6 videos are encoded as web-optimized 720×1280 H.264 MP4s with `+faststart` for instant streaming and stay well under GitHub's 100 MB per-file limit (~7–22 MB each).
+
+### Shareable Genre Links
+
+- All samples: `/#showcase`
+- Mystery: `/#mystery`
+- Horror: `/#horror`
+- Action: `/#action`
+- Disaster: `/#disaster`
+- Suspense: `/#suspense`
 
 ## Local Preview
 

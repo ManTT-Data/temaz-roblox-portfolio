@@ -11,7 +11,7 @@
     <meta property="og:title" content="Temaz — Roblox 3D Animation Portfolio" />
     <meta
       property="og:description"
-      content="Watch 5 original vertical Roblox-style animated stories crafted in Blender &amp; Roblox Studio."
+      content="Watch 6 original vertical Roblox-style animated stories crafted in Blender &amp; Roblox Studio."
     />
     <meta property="og:type" content="website" />
     <link
@@ -79,7 +79,7 @@
     </header>
 
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
-      <a href="#showcase">Video Showcase (5)</a>
+      <a href="#showcase">Video Showcase (6)</a>
       <a href="#pipeline">Production Pipeline</a>
       <a href="#about">About Temaz</a>
       <a href="#experience">Work Experience</a>
@@ -122,7 +122,7 @@
                   <rect x="3" y="14" width="7" height="7" rx="1.5" />
                   <rect x="14" y="14" width="7" height="7" rx="1.5" />
                 </svg>
-                Explore All 5 Samples
+                Explore All 6 Samples
               </a>
             </div>
 
@@ -166,19 +166,28 @@
         </div>
       </section>
 
-      <!-- 5 VIDEO SAMPLES SHOWCASE -->
+      <!-- 6 VIDEO SAMPLES SHOWCASE -->
       <section id="showcase" class="section">
         <div class="container">
           <div class="section-head">
             <div>
               <div class="eyebrow">Featured Video Samples</div>
-              <h2 class="section-title">5 Original Roblox Animated Shorts</h2>
+              <h2 class="section-title">6 Original Roblox Animated Shorts</h2>
               <p class="section-sub">
                 Hover any card for a live preview, or click to launch the full 9:16 theater player with
                 sound, story premise, and production breakdown.
               </p>
             </div>
-            <div id="genreFilters" class="filter-row" role="group" aria-label="Filter videos by genre"></div>
+            <div class="filter-bar">
+              <div id="genreFilters" class="filter-row" role="navigation" aria-label="Filter videos by genre"></div>
+              <button type="button" id="copyGenreLinkBtn" class="filter-share-btn" aria-label="Copy direct link to this genre">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+                <span id="copyGenreLinkLabel">#showcase</span>
+              </button>
+            </div>
           </div>
 
           <div id="videoGrid" class="video-grid"></div>
@@ -345,7 +354,7 @@
     <footer class="footer">
       <div class="container footer-inner">
         <span>© 2026 Temaz — 3D Animator &amp; Content Creator</span>
-        <span>Built with Roblox Studio aesthetics • 5 Vertical 9:16 Samples</span>
+        <span>Built with Roblox Studio aesthetics • 6 Vertical 9:16 Samples</span>
       </div>
     </footer>
 

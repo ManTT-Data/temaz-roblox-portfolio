@@ -20,7 +20,10 @@ const heroCaptionHook = document.getElementById("heroCaptionHook");
 const heroSwitcher = document.getElementById("heroSwitcher");
 const heroStatsEl = document.getElementById("heroStats");
 
+const showcaseSectionEl = document.getElementById("showcase");
 const genreFiltersEl = document.getElementById("genreFilters");
+const copyGenreLinkBtn = document.getElementById("copyGenreLinkBtn");
+const copyGenreLinkLabel = document.getElementById("copyGenreLinkLabel");
 const videoGridEl = document.getElementById("videoGrid");
 const pipelineGridEl = document.getElementById("pipelineGrid");
 const aboutBioEl = document.getElementById("aboutBio");
@@ -147,20 +150,81 @@ function renderHeroSwitcher() {
 }
 
 /* ============================================================
-   5 VIDEO SAMPLES SHOWCASE + GENRE FILTERS
+   VIDEO SAMPLES SHOWCASE + SHAREABLE GENRE HASH ROUTING
    ============================================================ */
+function getGenreSlug(genre) {
+  return genre === "All" ? "showcase" : genre.toLowerCase().replace(/\s+/g, "-");
+}
+
+function getAvailableGenres() {
+  return ["All", ...new Set(VIDEOS.map((v) => v.genre))];
+}
+
+function resolveGenreFromHash(rawHash) {
+  const cleaned = (rawHash || "")
+    .replace(/^#/, "")
+    .trim()
+    .toLowerCase();
+  if (!cleaned) return null;
+  if (cleaned === "showcase" || cleaned === "all") return "All";
+
+  // Support #mystery, #horror, #action, #disaster, #suspense, #showcase-mystery, #showcase/mystery
+  const normalized = cleaned.replace(/^showcase[-/]/, "");
+  const matched = getAvailableGenres().find(
+    (g) => g !== "All" && getGenreSlug(g) === normalized
+  );
+  return matched || null;
+}
+
+function updateCopyGenreButton() {
+  if (!copyGenreLinkLabel) return;
+  const hash = `#${getGenreSlug(activeGenre)}`;
+  copyGenreLinkLabel.textContent = hash;
+  copyGenreLinkBtn.setAttribute(
+    "aria-label",
+    `Copy direct link for ${activeGenre} (${hash})`
+  );
+}
+
+function applyGenreFilter(genre, { updateUrl = false, scrollToShowcase = false } = {}) {
+  const validGenres = getAvailableGenres();
+  activeGenre = validGenres.includes(genre) ? genre : "All";
+  renderGenreFilters();
+  renderVideos();
+  updateCopyGenreButton();
+
+  if (updateUrl) {
+    const targetHash = `#${getGenreSlug(activeGenre)}`;
+    if (window.location.hash !== targetHash) {
+      history.pushState(null, "", targetHash);
+    }
+  }
+
+  if (scrollToShowcase && showcaseSectionEl) {
+    showcaseSectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function syncGenreFromLocation({ scroll = false } = {}) {
+  const resolved = resolveGenreFromHash(window.location.hash);
+  if (resolved !== null) {
+    applyGenreFilter(resolved, { updateUrl: false, scrollToShowcase: scroll });
+  }
+}
+
 function renderGenreFilters() {
-  const genres = ["All", ...new Set(VIDEOS.map((v) => v.genre))];
+  const genres = getAvailableGenres();
   genreFiltersEl.innerHTML = genres
     .map((g) => {
       const count = g === "All" ? VIDEOS.length : VIDEOS.filter((v) => v.genre === g).length;
+      const hash = `#${getGenreSlug(g)}`;
       return `
-      <button
-        type="button"
+      <a
+        href="${hash}"
         class="filter-btn ${g === activeGenre ? "active" : ""}"
         data-genre="${g}"
-        aria-pressed="${g === activeGenre}"
-      >${g} (${count})</button>`;
+        aria-current="${g === activeGenre ? "page" : "false"}"
+      >${g} (${count})</a>`;
     })
     .join("");
 }
@@ -185,7 +249,12 @@ function renderVideos() {
           <video muted loop playsinline preload="none" data-src="${v.videoSrc}"></video>
           <div class="card-media-scrim"></div>
           <div class="card-badges-top">
-            <span class="genre-badge genre-${v.accent}">${v.genre}</span>
+            <a
+              href="#${getGenreSlug(v.genre)}"
+              class="genre-badge genre-${v.accent}"
+              data-genre-link="${v.genre}"
+              aria-label="Filter by ${v.genre}"
+            >${v.genre}</a>
             <span class="pill-tag">${v.duration}</span>
           </div>
           <span class="card-play-fab" aria-hidden="true">
@@ -265,8 +334,15 @@ function renderPipeline() {
 
 function renderAbout() {
   aboutBioEl.innerHTML = PROFILE.about.map((para) => `<p>${para}</p>`).join("");
+  const showcaseGenres = new Set(VIDEOS.map((v) => v.genre.toLowerCase()));
   specialtiesEl.innerHTML = PROFILE.specialties
-    .map((sp) => `<span class="specialty-chip">${sp}</span>`)
+    .map((sp) => {
+      if (showcaseGenres.has(sp.toLowerCase())) {
+        const slug = sp.toLowerCase().replace(/\s+/g, "-");
+        return `<a href="#${slug}" class="specialty-chip" data-genre-link="${sp}">${sp}</a>`;
+      }
+      return `<span class="specialty-chip">${sp}</span>`;
+    })
     .join("");
 }
 
@@ -393,11 +469,43 @@ function closeModal() {
    ============================================================ */
 function wireEvents() {
   genreFiltersEl.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-genre]");
-    if (!btn) return;
-    activeGenre = btn.dataset.genre;
-    renderGenreFilters();
-    renderVideos();
+    const link = e.target.closest("[data-genre]");
+    if (!link) return;
+    e.preventDefault();
+    applyGenreFilter(link.dataset.genre, { updateUrl: true, scrollToShowcase: false });
+  });
+
+  if (copyGenreLinkBtn) {
+    copyGenreLinkBtn.addEventListener("click", async () => {
+      const hash = `#${getGenreSlug(activeGenre)}`;
+      const fullUrl = `${window.location.origin}${window.location.pathname}${hash}`;
+      try {
+        await navigator.clipboard.writeText(fullUrl);
+        showToast(`Copied link: ${hash}`);
+      } catch {
+        showToast(fullUrl);
+      }
+    });
+  }
+
+  // Handle genre badge & specialty chip links
+  document.addEventListener("click", (e) => {
+    const genreLink = e.target.closest("[data-genre-link]");
+    if (!genreLink) return;
+    e.preventDefault();
+    e.stopPropagation();
+    applyGenreFilter(genreLink.dataset.genreLink, {
+      updateUrl: true,
+      scrollToShowcase: true
+    });
+  });
+
+  window.addEventListener("hashchange", () => {
+    syncGenreFromLocation({ scroll: true });
+  });
+
+  window.addEventListener("popstate", () => {
+    syncGenreFromLocation({ scroll: false });
   });
 
   skillFiltersEl.addEventListener("click", (e) => {
@@ -409,6 +517,7 @@ function wireEvents() {
   });
 
   videoGridEl.addEventListener("click", (e) => {
+    if (e.target.closest("[data-genre-link]")) return;
     const trigger = e.target.closest("[data-open-idx]");
     if (!trigger) return;
     openModal(Number(trigger.dataset.openIdx));
@@ -484,12 +593,14 @@ function init() {
   updateHeroSpotlight(0);
   renderGenreFilters();
   renderVideos();
+  updateCopyGenreButton();
   renderPipeline();
   renderAbout();
   renderExperience();
   renderSkillFilters();
   renderSkills();
   wireEvents();
+  syncGenreFromLocation({ scroll: true });
 }
 
 init();

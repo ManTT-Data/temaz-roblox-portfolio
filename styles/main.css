@@ -613,8 +613,8 @@ body.modal-open {
 
 .viewport-switcher {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
   margin-top: 12px;
 }
 
@@ -723,7 +723,14 @@ body.modal-open {
   font-size: 1rem;
 }
 
-/* Filter Tabs */
+/* Filter Tabs & Shareable Genre Hash Links */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .filter-row {
   display: flex;
   flex-wrap: wrap;
@@ -731,6 +738,9 @@ body.modal-open {
 }
 
 .filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 40px;
   padding: 8px 15px;
   border-radius: var(--radius-sm);
@@ -740,6 +750,7 @@ body.modal-open {
   font-family: var(--font-display);
   font-size: 0.86rem;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
   transition: all var(--dur-fast) var(--ease-snappy);
 }
@@ -754,6 +765,34 @@ body.modal-open {
   color: #041320;
   border-color: var(--roblox-blue);
   box-shadow: 0 3px 0 var(--roblox-blue-shadow);
+}
+
+.filter-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast);
+}
+
+.filter-share-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-emerald);
+  background: rgba(0, 176, 111, 0.12);
+}
+
+.filter-share-btn svg {
+  width: 14px;
+  height: 14px;
 }
 
 /* ============================================================
@@ -846,6 +885,8 @@ body.modal-open {
 }
 
 .genre-badge {
+  display: inline-flex;
+  align-items: center;
   padding: 4px 10px;
   border-radius: 7px;
   font-family: var(--font-mono);
@@ -854,6 +895,13 @@ body.modal-open {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   border: 1px solid transparent;
+  text-decoration: none;
+  transition: transform var(--dur-fast), filter var(--dur-fast);
+}
+
+a.genre-badge:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.15);
 }
 
 .genre-blue {
@@ -871,10 +919,16 @@ body.modal-open {
   color: #70f0ba;
   border-color: rgba(0, 176, 111, 0.45);
 }
-.genre-crimson {
-  background: rgba(255, 59, 92, 0.22);
-  color: #ff8ea2;
-  border-color: rgba(255, 59, 92, 0.45);
+.genre-orange {
+  background: rgba(255, 122, 47, 0.22);
+  color: #ffad78;
+  border-color: rgba(255, 122, 47, 0.48);
+}
+.genre-crimson,
+.genre-horror {
+  background: rgba(225, 29, 72, 0.26);
+  color: #ff859d;
+  border-color: rgba(255, 59, 92, 0.55);
 }
 .genre-purple {
   background: rgba(155, 109, 255, 0.22);
@@ -1157,6 +1211,8 @@ body.modal-open {
 }
 
 .specialty-chip {
+  display: inline-flex;
+  align-items: center;
   padding: 6px 11px;
   border-radius: 8px;
   font-size: 0.8rem;
@@ -1164,6 +1220,14 @@ body.modal-open {
   background: rgba(0, 162, 255, 0.1);
   border: 1px solid rgba(0, 162, 255, 0.25);
   color: var(--text-primary);
+  text-decoration: none;
+  transition: background var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+}
+
+a.specialty-chip:hover {
+  background: rgba(0, 162, 255, 0.22);
+  border-color: var(--roblox-blue);
+  transform: translateY(-1px);
 }
 
 .about-bio-card {
