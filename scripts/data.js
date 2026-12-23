@@ -29,9 +29,32 @@ export const PROFILE = {
 
 export const VIDEOS = [
   {
+    id: "one_second_freeze",
+    sampleTag: "one_second_freeze",
+    index: "01",
+    title: "One Second FREEZE",
+    subtitle: "00:01 Time-Freeze Chase",
+    genre: "Action",
+    accent: "emerald",
+    duration: "01:53",
+    resolution: "1080×1920 • 9:16",
+    videoSrc: "./videos/one_second_freeze.mp4",
+    posterSrc: "./thumbnails/one_second_freeze.jpg",
+    hook: "In this town, freezing time lets you steal someone's remaining seconds—and Leo is stuck with a 00:01 clock while his sister turns to crystal.",
+    synopsis:
+      "When bully Jax freezes the school courtyard blue and drains little sister Mia down to forty-five seconds, Leo chases him through traffic and up the Clocktower armed with a joke 00:01 clock—until an accidental wrist bump reveals the rule's hidden flaw.",
+    highlights: [
+      "Custom Stillhour School, Plaza & Clocktower",
+      "Glowing 3D Wrist & Overhead Time Clocks",
+      "Progressive Blue Crystal Freeze VFX",
+      "One-Second Rooftop Reversal Climax"
+    ],
+    twistNote: "Only one freeze can run at a time—triggering 00:01 cancels Jax's 14:45 freeze and locks him mid-reach."
+  },
+  {
     id: "perfect_parents",
     sampleTag: "perfect_parent",
-    index: "01",
+    index: "02",
     title: "Parents Can't Say NO",
     subtitle: "Perfect Parents",
     genre: "Mystery",
@@ -54,7 +77,7 @@ export const VIDEOS = [
   {
     id: "stolen_birthdays",
     sampleTag: "stolen_birthday",
-    index: "02",
+    index: "03",
     title: "Never Turn SEVEN",
     subtitle: "Stolen Birthdays",
     genre: "Mystery",
@@ -77,7 +100,7 @@ export const VIDEOS = [
   {
     id: "the_fourth_badge",
     sampleTag: "the_fourth_badge",
-    index: "03",
+    index: "04",
     title: "The Fourth BADGE",
     subtitle: "Power Badge Chase",
     genre: "Action",
@@ -96,29 +119,6 @@ export const VIDEOS = [
       "Two-Second Rescue Payoff"
     ],
     twistNote: "Max three badges per back—forcing a fourth triggers a blinding full-reset overload."
-  },
-  {
-    id: "obey_the_sign",
-    sampleTag: "obey_the_sign",
-    index: "04",
-    title: "Obey The SIGN",
-    subtitle: "Street Sign Chaos",
-    genre: "Disaster",
-    accent: "orange",
-    duration: "02:00",
-    resolution: "1080×1920 • 9:16",
-    videoSrc: "./videos/obey_the_sign.mp4",
-    posterSrc: "./thumbnails/obey_the_sign.jpg",
-    hook: "In this town, every street sign is a literal law—and someone just twisted a One Way sign straight at the sky.",
-    synopsis:
-      "Cars rocket into the clouds, commuters freeze at a giant Stop sign, and Jax slams Speed Limit 999 under Mom—sending her hurtling toward a broken bridge while boulders rain down Main Street.",
-    highlights: [
-      "Full Interactive Street Sign Kit",
-      "Dynamic Disaster Physics & Boulders",
-      "Broken Bridge High-Speed Tension",
-      "Seamless Sky-Launch Loop Ending"
-    ],
-    twistNote: "Signs only command what stands in front of their painted face—spinning a U-Turn saves the day."
   },
   {
     id: "the_last_chair",
