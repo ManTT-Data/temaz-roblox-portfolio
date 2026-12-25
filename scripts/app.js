@@ -1,4 +1,4 @@
-import { PROFILE, VIDEOS, PIPELINE, EXPERIENCE, SKILLS } from "./data.js";
+import { PROFILE, TRAILER, VIDEOS, PIPELINE, EXPERIENCE, SKILLS } from "./data.js";
 
 const ICON_PLAY = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>`;
 const ICON_SPARK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/></svg>`;
@@ -146,6 +146,58 @@ function renderHeroSwitcher() {
   heroStage.addEventListener("mouseleave", () => {
     heroStage.classList.remove("is-previewing");
     heroPreviewVideo.pause();
+  });
+}
+
+/* ============================================================
+   CINEMATIC GAME TRAILER (16:9, PLAYS IN PLACE)
+   ============================================================ */
+function renderTrailer() {
+  const stage = document.getElementById("trailerStage");
+  const video = document.getElementById("trailerVideo");
+  const chaptersEl = document.getElementById("trailerChapters");
+
+  document.getElementById("trailerHook").textContent = TRAILER.hook;
+  document.getElementById("trailerSynopsis").textContent = TRAILER.synopsis;
+  document.getElementById("trailerNote").textContent = TRAILER.note;
+  document.getElementById("trailerSpecs").innerHTML = TRAILER.specs
+    .map((s) => `<span class="pill-tag">${s}</span>`)
+    .join("");
+  document.getElementById("trailerHighlights").innerHTML = TRAILER.highlights
+    .map((h) => `<li>${h}</li>`)
+    .join("");
+  chaptersEl.innerHTML = TRAILER.chapters
+    .map(
+      (c) => `
+      <button type="button" class="chapter" data-at="${c.at}" aria-label="Play from ${c.time}, ${c.label}">
+        <img src="./thumbnails/last_wave/${c.img}.jpg" alt="" width="480" height="270" loading="lazy" />
+        <span class="chapter-label"><b>${c.time}</b> ${c.label}</span>
+      </button>`
+    )
+    .join("");
+  video.poster = TRAILER.posterSrc;
+  video.src = TRAILER.videoSrc;
+
+  const playFrom = (seconds) => {
+    stage.classList.add("is-started");
+    video.controls = true;
+    if (seconds !== null) video.currentTime = seconds;
+    video.play().catch(() => {});
+  };
+
+  document.getElementById("trailerPlay").addEventListener("click", () => {
+    playFrom(null);
+    video.focus();
+  });
+  chaptersEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-at]");
+    if (btn) playFrom(Number(btn.dataset.at));
+  });
+  video.addEventListener("timeupdate", () => {
+    const current = TRAILER.chapters.filter((c) => c.at <= video.currentTime + 0.05).pop();
+    chaptersEl.querySelectorAll(".chapter").forEach((btn) => {
+      btn.classList.toggle("active", Boolean(current) && Number(btn.dataset.at) === current.at);
+    });
   });
 }
 
@@ -450,6 +502,7 @@ function loadModalVideo(index) {
 }
 
 function openModal(index = 0) {
+  document.getElementById("trailerVideo").pause();
   loadModalVideo(index);
   modalBackdrop.classList.add("open");
   modalBackdrop.setAttribute("aria-hidden", "false");
@@ -591,6 +644,7 @@ function init() {
   renderHeroStats();
   renderHeroSwitcher();
   updateHeroSpotlight(0);
+  renderTrailer();
   renderGenreFilters();
   renderVideos();
   updateCopyGenreButton();
@@ -601,6 +655,9 @@ function init() {
   renderSkills();
   wireEvents();
   syncGenreFromLocation({ scroll: true });
+  if (window.location.hash === "#trailer") {
+    document.getElementById("trailer").scrollIntoView();
+  }
 }
 
 init();

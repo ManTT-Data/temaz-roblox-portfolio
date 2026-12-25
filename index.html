@@ -11,7 +11,7 @@
     <meta property="og:title" content="Temaz — Roblox 3D Animation Portfolio" />
     <meta
       property="og:description"
-      content="Watch 6 original vertical Roblox-style animated stories crafted in Blender &amp; Roblox Studio."
+      content="Watch a cinematic Roblox-style game trailer and 6 original vertical animated stories crafted in Blender &amp; Roblox Studio."
     />
     <meta property="og:type" content="website" />
     <link
@@ -45,7 +45,8 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#showcase">Showcase</a>
+          <a href="#trailer">Trailer</a>
+          <a href="#showcase">Shorts</a>
           <a href="#pipeline">Pipeline</a>
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
@@ -79,6 +80,7 @@
     </header>
 
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="#trailer">Game Trailer</a>
       <a href="#showcase">Video Showcase (6)</a>
       <a href="#pipeline">Production Pipeline</a>
       <a href="#about">About Temaz</a>
@@ -162,6 +164,50 @@
             </div>
 
             <div id="heroSwitcher" class="viewport-switcher" role="group" aria-label="Switch featured video"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CINEMATIC GAME TRAILER (16:9) -->
+      <section id="trailer" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Game Trailer • 16:9</div>
+              <h2 class="section-title">LAST WAVE — Cinematic Concept Trailer</h2>
+              <p id="trailerHook" class="section-sub"></p>
+            </div>
+            <div id="trailerSpecs" class="trailer-specs"></div>
+          </div>
+
+          <div class="trailer-frame">
+            <div class="viewport-bar">
+              <div class="viewport-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span>CINEMATIC VIEWPORT • 16:9 • 24 FPS</span>
+            </div>
+            <div id="trailerStage" class="trailer-stage">
+              <video id="trailerVideo" playsinline preload="none" aria-label="LAST WAVE concept trailer"></video>
+              <button type="button" id="trailerPlay" class="trailer-play" aria-label="Play the LAST WAVE trailer with sound">
+                <span class="viewport-center-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+                </span>
+              </button>
+            </div>
+            <div id="trailerChapters" class="trailer-chapters" role="group" aria-label="Jump to a shot"></div>
+          </div>
+
+          <div class="trailer-info">
+            <div>
+              <p class="modal-section-label">The Idea</p>
+              <p id="trailerSynopsis" class="modal-synopsis"></p>
+              <p id="trailerNote" class="trailer-note"></p>
+            </div>
+            <div>
+              <p class="modal-section-label">Production Highlights</p>
+              <ul id="trailerHighlights" class="modal-highlights"></ul>
+            </div>
           </div>
         </div>
       </section>
@@ -354,7 +400,7 @@
     <footer class="footer">
       <div class="container footer-inner">
         <span>© 2026 Temaz — 3D Animator &amp; Content Creator</span>
-        <span>Built with Roblox Studio aesthetics • 6 Vertical 9:16 Samples</span>
+        <span>Built with Roblox Studio aesthetics • 1 Game Trailer + 6 Vertical Shorts</span>
       </div>
     </footer>
 

@@ -1735,6 +1735,123 @@ a.specialty-chip:hover {
 }
 
 /* ============================================================
+   CINEMATIC GAME TRAILER (16:9)
+   ============================================================ */
+.trailer-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trailer-frame {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 14px;
+  box-shadow:
+    0 6px 0 #0a0c12,
+    0 28px 60px rgba(0, 0, 0, 0.55);
+}
+
+.trailer-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #000;
+}
+
+.trailer-stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trailer-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.trailer-play:focus-visible {
+  outline-offset: -4px;
+}
+
+.trailer-play:hover .viewport-center-play {
+  background: var(--roblox-green-hover);
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.trailer-stage.is-started .trailer-play {
+  display: none;
+}
+
+.trailer-chapters {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.chapter {
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.chapter:hover,
+.chapter.active {
+  border-color: var(--roblox-blue);
+  color: var(--text-primary);
+}
+
+.chapter img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chapter-label {
+  display: block;
+  padding: 7px 8px 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.chapter-label b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--roblox-blue-hover);
+}
+
+.trailer-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 32px;
+}
+
+.trailer-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* ============================================================
    RESPONSIVE BREAKPOINTS (1024px, 768px, 480px / 375px)
    ============================================================ */
 @media (max-width: 1080px) {
@@ -1747,6 +1864,13 @@ a.specialty-chip:hover {
 }
 
 @media (max-width: 900px) {
+  .trailer-chapters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .trailer-info {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
   .hero-grid,
   .about-grid {
     grid-template-columns: 1fr;
@@ -1805,6 +1929,12 @@ a.specialty-chip:hover {
 }
 
 @media (max-width: 480px) {
+  .trailer-frame {
+    padding: 10px;
+  }
+  .trailer-chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .container {
     padding: 0 16px;
   }

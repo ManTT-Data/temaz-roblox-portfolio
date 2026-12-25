@@ -27,6 +27,35 @@ export const PROFILE = {
   ]
 };
 
+export const TRAILER = {
+  title: "LAST WAVE",
+  videoSrc: "./videos/last_wave_trailer.mp4",
+  posterSrc: "./thumbnails/last_wave_trailer.jpg",
+  specs: ["00:47", "1920×1080 • 16:9", "24 FPS", "Blender 5 • EEVEE"],
+  hook: "One outpost. One commander. One rift that will not stop opening.",
+  synopsis:
+    "At dusk the alarms start at Outpost Meridian. A rift tears open on the hill, the Riftborn swarm pours down the lane, and the line holds—until something as tall as the gate itself steps through.",
+  note: "Self-initiated concept trailer for an original tower defense / RTS game idea. LAST WAVE is not a released game or client work.",
+  highlights: [
+    "A swarm of 200+ animated enemies, driven by Blender Python",
+    "Soldiers, towers, flyers and a giant boss acting in the same battle",
+    "15 animated camera cuts: crane, fly-back, long side move, top-down, low angle",
+    "Animated lighting: alarm beacons, rift glow, muzzle flashes, explosions",
+    "RTS-style command view with a tower placed on the build grid",
+    "Synthesized score and sound effects timed to the cuts"
+  ],
+  chapters: [
+    { at: 6.45, time: "0:06", label: "Rift opens", img: "rift" },
+    { at: 9.05, time: "0:09", label: "The swarm", img: "swarm" },
+    { at: 14.05, time: "0:14", label: "Towers rise", img: "towers" },
+    { at: 20.05, time: "0:20", label: "Battle line", img: "battle" },
+    { at: 28.05, time: "0:28", label: "Command view", img: "command" },
+    { at: 34.05, time: "0:34", label: "Goliath", img: "goliath" },
+    { at: 39.05, time: "0:39", label: "Standoff", img: "standoff" },
+    { at: 41.05, time: "0:41", label: "Final order", img: "order" }
+  ]
+};
+
 export const VIDEOS = [
   {
     id: "one_second_freeze",
