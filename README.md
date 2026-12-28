@@ -15,7 +15,7 @@ A self-initiated concept trailer for an original tower defense / RTS game idea, 
 3. **Never Turn SEVEN** (`stolen_birthday` / `videos/stolen_birthdays.mp4`) — Mystery (`/#mystery`)
 4. **The Fourth BADGE** (`the_fourth_badge` / `videos/the_fourth_badge.mp4`) — Action (`/#action`)
 5. **The LAST Chair** (`the_last_chair` / `videos/the_last_chair.mp4`) — Suspense (`/#suspense`)
-6. **Don't Answer the Upstairs Knock** (`upstairs_knock` / `videos/upstairs_knock.mp4`) — Horror (`/#horror`)
+6. **The 3:00 GIANT** (`three_oclock_giant` / `videos/three_oclock_giant.mp4`) — Horror (`/#horror`)
 
 All 6 Shorts are encoded as web-optimized 720×1280 H.264 MP4s with `+faststart` for instant streaming and stay well under GitHub's 100 MB per-file limit (~7–22 MB each).
 

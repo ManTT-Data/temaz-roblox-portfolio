@@ -173,27 +173,27 @@ export const VIDEOS = [
     twistNote: "Sweeping Jax onto hands and knees turns the bully himself into the last legal chair."
   },
   {
-    id: "upstairs_knock",
-    sampleTag: "upstairs_knock",
+    id: "three_oclock_giant",
+    sampleTag: "three_oclock_giant",
     index: "06",
-    title: "Don't Answer the Upstairs Knock",
-    subtitle: "$150 for One Night",
+    title: "The 3:00 GIANT",
+    subtitle: "Hide the Yellow Cap",
     genre: "Horror",
     accent: "horror",
-    duration: "01:04",
+    duration: "01:44",
     resolution: "1080×1920 • 9:16",
-    videoSrc: "./videos/upstairs_knock.mp4",
-    posterSrc: "./thumbnails/upstairs_knock.jpg",
-    hook: "A $150 house-sitting job came with one kitchen note: never open the upstairs door—just call out 'Mom's busy.' Except the neighbors have no kids.",
+    videoSrc: "./videos/three_oclock_giant.mp4",
+    posterSrc: "./thumbnails/three_oclock_giant.jpg",
+    hook: "In this town, a giant waits outside the school at three o'clock. She's hunting one kid in a yellow cap—and Leo's little sister just put one on.",
     synopsis:
-      "At 11 PM, three slow heavy knocks boom through the ceiling while the neighbors' black cat stares unblinking up the stairs. When Leo calls out 'Mom's busy,' a small flat voice whispers back: 'That doesn't sound like Mom.'",
+      "The giant checks the school windows one by one, her breath fogging up each one she's done with. Leo hides his little sister Mia under a desk, but the roof comes off like a lid and two fingers carry her away. All that falls back is the yellow cap, with the janitor's name written inside.",
     highlights: [
-      "Whip-Pan Storytime Horror Direction",
-      "Enclosed Suburban House & Stairwell",
-      "Uncanny Stillness & Time-Skip Clocks",
-      "Chilling Morning Window Pullback"
+      "Sculpted Giant with a Fully Acted Face",
+      "Custom School, Classroom & Playing Field",
+      "Window-by-Window Countdown Tension",
+      "Stormy Grey to Golden Light Shift"
     ],
-    twistNote: "Three slow knocks tap the upstairs bedroom glass as Leo walks to his car—a pale hand pressed flat behind the curtains."
+    twistNote: "The giant never came to take a kid. She came to pick one up—sixty years late."
   }
 ];
 
